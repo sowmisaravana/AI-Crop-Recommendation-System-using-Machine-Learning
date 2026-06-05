@@ -2,8 +2,10 @@ import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestClassifier
 
+from utils import DATA_PATH, save_model, prepare_features
+
 # Step 1: Load dataset
-data = pd.read_csv("data/Crop_recommendation.csv")
+data = pd.read_csv(DATA_PATH)
 
 # Step 2: Split features and target
 X = data.drop("label", axis=1)   # inputs
@@ -17,7 +19,6 @@ X_train, X_test, y_train, y_test = train_test_split(
 # Step 4: Create model
 model = RandomForestClassifier()
 
-
 # Step 5: Train model
 model.fit(X_train, y_train)
 
@@ -26,13 +27,9 @@ accuracy = model.score(X_test, y_test)
 print("Model Accuracy:", accuracy)
 
 # Step 7: Test prediction
-sample = [[90, 40, 40, 25, 80, 6.5, 200]]
+sample = prepare_features(90, 40, 40, 25, 80, 6.5, 200)
 prediction = model.predict(sample)
-
 print("Predicted Crop:", prediction[0])
 
-import pickle
-
-# Save model
-with open("model.pkl", "wb") as f:
-    pickle.dump(model, f)
+# Step 8: Save model
+save_model(model)
